@@ -4,7 +4,7 @@
 **University:** West University of Timișoara (UVT) — Faculty of Mathematics and Informatics  
 **Specialization:** Informatics in English  
 **Year:** 2 (Academic Year 2025–2026)  
-**Live Site:** https://cs-wd-uvt-2026.github.io/hw3-wd-ie-denistiparu06-bit/
+**Live Site:** https://denistiparu06-bit.github.io/hw3-portofolio/index.html
 
 ---
 
