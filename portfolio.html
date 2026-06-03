@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="description" content="Denis Tiparu's project portfolio — submit and display web development projects with an accessible form and dynamic table.">
+  <title>Project Portfolio — Denis Tiparu</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <h1>Denis Tiparu</h1>
+      <p class="tagline">Computer Science Student · UVT Timișoara</p>
+    </div>
+    <nav aria-label="Main navigation">
+      <div class="container">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="data.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="card.html">Card</a></li>
+          <li><a href="overview.html">Overview</a></li>
+          <li><a href="chatbot.html">Chatbot</a></li>
+          <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <div class="page-header pf-header">
+      <div class="container">
+        <h2>Project Portfolio</h2>
+        <p>Submit your projects and showcase them in a dynamic, accessible table</p>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- ═══ FORM SECTION ════════════════════════════════════════════════ -->
+      <section aria-labelledby="add-project-heading">
+        <h3 id="add-project-heading">Add a New Project</h3>
+        <p class="required-note">Fields marked <span class="required" aria-hidden="true">*</span> are required.</p>
+
+        <form id="portfolio-form" novalidate class="form-max">
+
+          <fieldset>
+            <legend>Project Details</legend>
+
+            <!-- 1. text -->
+            <div class="form-group">
+              <label for="proj-name">
+                Project Name <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="proj-name"
+                name="proj-name"
+                aria-required="true"
+                aria-describedby="proj-name-error"
+                autocomplete="off"
+                placeholder="e.g. Portfolio Website"
+              >
+              <span id="proj-name-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <!-- 2. url -->
+            <div class="form-group">
+              <label for="proj-url">
+                Project URL <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="url"
+                id="proj-url"
+                name="proj-url"
+                aria-required="true"
+                aria-describedby="proj-url-error"
+                placeholder="https://github.com/..."
+              >
+              <span id="proj-url-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <!-- 3. date -->
+            <div class="form-group">
+              <label for="proj-date">
+                Completion Date <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="date"
+                id="proj-date"
+                name="proj-date"
+                aria-required="true"
+                aria-describedby="proj-date-error"
+              >
+              <span id="proj-date-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <!-- 4. select -->
+            <div class="form-group">
+              <label for="proj-category">
+                Category <span class="required" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="proj-category"
+                name="proj-category"
+                aria-required="true"
+                aria-describedby="proj-category-error"
+              >
+                <option value="">— Select a category —</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Mobile App">Mobile App</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Algorithms">Algorithms &amp; Data Structures</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Other">Other</option>
+              </select>
+              <span id="proj-category-error" class="error-msg" role="alert"></span>
+            </div>
+
+          </fieldset>
+
+          <fieldset>
+            <legend>Description &amp; Technologies</legend>
+
+            <!-- 5. textarea -->
+            <div class="form-group">
+              <label for="proj-desc">
+                Description <span class="required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="proj-desc"
+                name="proj-desc"
+                aria-required="true"
+                aria-describedby="proj-desc-error proj-desc-hint"
+                placeholder="What does this project do? What did you learn?"
+                maxlength="500"
+              ></textarea>
+              <span id="proj-desc-hint" class="field-hint">
+                <span id="desc-counter" aria-live="polite">0</span>/500 characters
+              </span>
+              <span id="proj-desc-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <!-- 6. text (technologies) -->
+            <div class="form-group">
+              <label for="proj-tech">
+                Technologies Used <span class="required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="proj-tech"
+                name="proj-tech"
+                aria-required="true"
+                aria-describedby="proj-tech-error proj-tech-hint"
+                placeholder="HTML, CSS, JavaScript"
+                autocomplete="off"
+              >
+              <span id="proj-tech-hint" class="field-hint">Separate technologies with commas</span>
+              <span id="proj-tech-error" class="error-msg" role="alert"></span>
+            </div>
+
+            <!-- 7. url (image — optional) -->
+            <div class="form-group">
+              <label for="proj-img">
+                Thumbnail Image URL
+                <span class="optional-label">(optional)</span>
+              </label>
+              <input
+                type="url"
+                id="proj-img"
+                name="proj-img"
+                aria-describedby="proj-img-hint proj-img-error"
+                placeholder="https://... (leave blank for default image)"
+              >
+              <span id="proj-img-hint" class="field-hint">Direct link to a project screenshot or logo</span>
+              <span id="proj-img-error" class="error-msg" role="alert"></span>
+            </div>
+
+          </fieldset>
+
+          <div class="form-actions" role="group" aria-label="Form actions">
+            <button type="submit" class="btn" id="submit-btn">＋ Add Project</button>
+            <button type="reset" class="btn btn-outline" id="form-reset">Reset</button>
+          </div>
+
+          <div id="submit-success" class="submit-feedback" role="status" aria-live="polite" hidden>
+            ✓ Project added successfully!
+          </div>
+
+        </form>
+      </section>
+
+      <!-- ═══ TABLE / CARDS SECTION ════════════════════════════════════════ -->
+      <section aria-labelledby="table-heading">
+
+        <h3 id="table-heading">
+          Submitted Projects
+          <span id="proj-count" class="proj-count" hidden></span>
+        </h3>
+
+        <p id="table-empty-msg" class="table-empty-msg">
+          No projects added yet. Fill in the form above to add your first project.
+        </p>
+
+        <!-- View toggle (hidden until at least one project exists) -->
+        <div class="view-toggle" id="view-toggle" role="group" aria-label="Choose display view" hidden>
+          <span class="view-label" aria-hidden="true">View as:</span>
+          <button type="button" class="view-toggle-btn active" id="btn-view-table"
+                  aria-pressed="true">☰ Table</button>
+          <button type="button" class="view-toggle-btn" id="btn-view-cards"
+                  aria-pressed="false">⊞ Cards</button>
+        </div>
+
+        <!-- Table view (default) -->
+        <div id="table-view" hidden>
+          <div class="table-wrapper">
+            <table id="projects-table">
+              <caption>Portfolio Projects — Denis Tiparu, 2025–2026</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Preview</th>
+                  <th scope="col">Project Name</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">URL</th>
+                  <th scope="col">Technologies</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Completed</th>
+                </tr>
+              </thead>
+              <tbody id="projects-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card grid view -->
+        <div id="card-view" hidden>
+          <div class="projects-card-grid" id="card-grid"></div>
+        </div>
+
+      </section>
+
+    </div><!-- /.container -->
+  </main>
+
+  <footer>
+    <p>Denis Tiparu Mario Mihai · Web Design 2025–2026 · UVT Timișoara</p>
+  </footer>
+
+  <script src="portfolio.js"></script>
+</body>
+</html>

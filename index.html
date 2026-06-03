@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="description" content="Denis Tiparu — Computer Science student at UVT Timișoara. Portfolio of web development projects.">
+  <title>Denis Tiparu — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Internal CSS (HW2 CSS placement demo + HW3 visual enhancements) -->
+  <style>
+    .highlight-card { border-left: 4px solid var(--clr-accent); }
+
+    /* ── Hero entrance animations ── */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero h2  { animation: heroFadeUp 0.55s ease both; }
+    .hero p   { animation: heroFadeUp 0.55s 0.15s ease both; }
+    .hero .btn{ animation: heroFadeUp 0.55s 0.28s ease both; }
+
+    /* ── Typing cursor on tagline ── */
+    .hero-cursor::after {
+      content: '|';
+      animation: blink 1s step-start infinite;
+      margin-left: 2px;
+      color: rgba(255,255,255,0.6);
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      background: var(--clr-surface);
+      border-top: 3px solid var(--clr-accent);
+      border-bottom: 1px solid var(--clr-border);
+      padding: 1.5rem 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      animation: heroFadeUp 0.55s ease both;
+    }
+    .stat-item:nth-child(1) { animation-delay: 0.35s; }
+    .stat-item:nth-child(2) { animation-delay: 0.44s; }
+    .stat-item:nth-child(3) { animation-delay: 0.53s; }
+    .stat-item:nth-child(4) { animation-delay: 0.62s; }
+
+    .stat-number {
+      font-family: var(--ff-heading);
+      font-size: 2rem;
+      font-weight: var(--fw-bold);
+      color: var(--clr-accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: var(--fw-semi);
+      color: var(--clr-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── Card reveal animation ── */
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .cards-grid .card {
+      animation: cardReveal 0.5s ease both;
+    }
+    .cards-grid .card:nth-child(1) { animation-delay: 0.1s; }
+    .cards-grid .card:nth-child(2) { animation-delay: 0.2s; }
+    .cards-grid .card:nth-child(3) { animation-delay: 0.3s; }
+
+    /* ── Hero decorative dot pattern ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(30,136,229,0.15) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <h1>Denis Tiparu</h1>
+      <p class="tagline">Computer Science Student · UVT Timișoara</p>
+    </div>
+    <nav aria-label="Main navigation">
+      <div class="container">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="data.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="card.html">Card</a></li>
+          <li><a href="overview.html">Overview</a></li>
+          <li><a href="chatbot.html">Chatbot</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Section 1: Hero / Intro -->
+    <section class="hero">
+      <div class="container">
+        <h2>Welcome to My Portfolio</h2>
+        <!-- Inline CSS demo (HW2 CSS placement requirement) -->
+        <p class="hero-cursor" style="font-size: 1.15rem;">
+          Hi, I'm Denis — a second-year Computer Science student at UVT Timișoara. I'm building my skills in web development, algorithms, and software design.
+        </p>
+        <a href="about.html" class="btn">Learn More About Me</a>
+      </div>
+    </section>
+
+    <!-- Stats bar -->
+    <div class="stats-bar" aria-label="Quick statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number" aria-label="10 pages">10</span>
+            <span class="stat-label">Pages</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" aria-label="3 homeworks">3</span>
+            <span class="stat-label">Homeworks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" aria-label="Year 2">2</span>
+            <span class="stat-label">Year at UVT</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" aria-label="10 or more skills">10+</span>
+            <span class="stat-label">Skills</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Featured Projects -->
+    <section>
+      <div class="container">
+        <h2>Featured Projects</h2>
+        <p>A selection of academic and personal projects I've been working on.</p>
+        <div class="cards-grid">
+
+          <article class="card highlight-card">
+            <h3>Portfolio Website</h3>
+            <p>This very site — a multi-page HTML &amp; CSS project built for the Web Design course.</p>
+            <span class="tag">HTML</span> <span class="tag">CSS</span>
+          </article>
+
+          <article class="card">
+            <h3>Project Portfolio</h3>
+            <p>An accessible, JavaScript-powered form that adds projects to a dynamic table with card view toggle.</p>
+            <span class="tag">JavaScript</span> <span class="tag">DOM</span> <span class="tag">Validation</span>
+          </article>
+
+          <article class="card">
+            <h3>Responsive Overview Page</h3>
+            <p>A CSS Grid + Flexbox layout with media queries for mobile-first responsiveness.</p>
+            <span class="tag">CSS Grid</span> <span class="tag">Flexbox</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Latest Updates -->
+    <section>
+      <div class="container">
+        <h2>Latest Updates</h2>
+        <ul>
+          <li><strong>June 2026</strong> — Published HW3: portfolio page with JS form validation, dynamic table, CV page, Lighthouse accessibility ≥ 95, and performance optimizations.</li>
+          <li><strong>May 2026</strong> — Published HW2: extended portfolio with JS interactivity, responsive Grid + Flexbox layout, Figma UI export, and chatbot.</li>
+          <li><strong>April 2026</strong> — Completed HW1: built the first version of this portfolio using semantic HTML5 and CSS3.</li>
+          <li><strong>September 2025</strong> — Started the Web Design &amp; Development course at UVT Timișoara.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Denis Tiparu Mario Mihai · Web Design 2025–2026 · UVT Timișoara</p>
+  </footer>
+
+</body>
+</html>
